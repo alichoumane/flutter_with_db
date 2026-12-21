@@ -13,7 +13,8 @@ if ($data !== null) {
 	$name = strip_tags($data['name'] ?? '');
 	$key = $data['key'] ?? '';
 
-	if ($key != "token2026" or trim($name) == "")
+	require_once(__DIR__ . '/config.php');
+	if ($key !== API_KEY or trim($name) == "")
 		die("access denied");
 
 	require_once('connect.php');

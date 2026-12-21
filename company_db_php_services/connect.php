@@ -1,10 +1,7 @@
 <?php
-$hostname ="...";
-$database ="...";
-$username ="...";
-$password ="...";
+require_once(__DIR__ . '/config.php');
 
-$con=mysqli_connect($hostname, $username, $password, $database);
+$con=mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 // Check connection
 if (mysqli_connect_errno())
 {
