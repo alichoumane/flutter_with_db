@@ -3,6 +3,8 @@ header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
+require_once('connect.php');
+
 // Retrieve the raw POST data
 $jsonData = file_get_contents('php://input');
 // Decode the JSON data into a PHP associative array
@@ -20,8 +22,6 @@ if ($data !== null) {
 	require_once(__DIR__ . '/config.php');
 	if ($key !== API_KEY or trim($name) == "")
 		die("access denied");
-
-	require_once('connect.php');
 
 	// Find the category id from the db
 	$stmt = $con->prepare("SELECT cid FROM categories WHERE name = ?");
